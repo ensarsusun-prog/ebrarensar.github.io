@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balım Ebrar ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1,h2{
+color:#ff2e63;
+}
+
+button{
+background:#ff2e63;
+border:none;
+padding:12px 25px;
+color:white;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#ff004c;
+}
+
+.container{
+display:none;
+padding:20px;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+.photo{
+width:250px;
+border-radius:20px;
+margin:15px;
+}
+
+.heart{
+position:fixed;
+color:#ff2e63;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.ring{
+font-size:50px;
+animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+<h1>🖤 14 Şubat'a Özel 🖤</h1>
+<p>Bu site sadece Balım için...</p>
+<input type="password" id="password" placeholder="Şifre">
+<br>
+<button onclick="checkPassword()">Giriş Yap</button>
+</div>
+
+<div class="container" id="content">
+
+<h1>Balım Ebrar 💖</h1>
+
+<h2 id="counter"></h2>
+
+<h2>📸 Bizim Anılarımız</h2>
+<img src="foto1.jpg" class="photo">
+<img src="foto2.jpg" class="photo">
+<img src="foto3.jpg" class="photo">
+
+<h2>💌 Sana Bir Mektup</h2>
+<p>
+3 Temmuz 2024…  
+Hayatımın yön değiştirdiği gün.  
+
+Sen hayatıma girdiğin andan beri hiçbir şey eskisi gibi değil.  
+Daha güzel. Daha anlamlı. Daha gerçek.  
+
+Bazen çocuk gibi gülüyoruz, bazen saçma şeylere tartışıyoruz…  
+Ama her defasında kalbim yine sana dönüyor.  
+
+Sen benim huzurumsun Balım.  
+Gülüşün evim gibi.  
+Sarılman dünyayı susturuyor.  
+
+Evet bazen kıskanıyorum,  
+Çünkü sen benim en değerlimsin.  
+
+Belki bugün 14 Şubat…  
+Ama benim için her gün seninle Sevgililer Günü.  
+
+Ve şunu bilmeni istiyorum…  
+Ben sadece bugünü değil,  
+Yılları seninle istiyorum.  
+
+Bir gün şu dönen yüzük gibi…  
+Hayatımız da birlikte dönsün istiyorum. 💍  
+</p>
+
+<h2>💍</h2>
+<div class="ring">💍</div>
+
+<h2>Beni Seviyor Musun?</h2>
+<button onclick="alert('Biliyordum 😌❤️')">Evet</button>
+<button id="noBtn">Hayır</button>
+
+</div>
+
+<script>
+function checkPassword(){
+var pass=document.getElementById("password").value;
+if(pass==="ebrarensar"){
+document.getElementById("login").style.display="none";
+document.getElementById("content").style.display="block";
+createStars();
+startHearts();
+}else{
+alert("Balım değilsin sen 😏");
+}
+}
+
+function createStars(){
+for(let i=0;i<100;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+}
+
+function startHearts(){
+setInterval(function(){
+var heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},300);
+}
+
+var startDate=new Date("July 3, 2024 00:00:00").getTime();
+setInterval(function(){
+var now=new Date().getTime();
+var diff=now-startDate;
+var days=Math.floor(diff/(1000*60*60*24));
+var hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById("counter").innerHTML=
+days+" gün "+hours+" saat "+minutes+" dakikadır kalbimdesin ⏳";
+},1000);
+
+var noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",function(){
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*80+"%";
+});
+</script>
+
+</body>
+</html>
